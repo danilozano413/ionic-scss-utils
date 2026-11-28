@@ -4,7 +4,7 @@
     "description": "Some utils for your ionic project on scss ",
     "main": "index.scss",
     "engines": {
-        "node": "^20"
+        "node": ">=22"
     },
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
@@ -30,12 +30,13 @@
         "scss-colors-variables": "^3.0.0"
     },
     "devDependencies": {
-        "autoprefixer": "^10.4.19",
-        "gulp": "^5.0.0",
+        "autoprefixer": "^10.7.1",
+        "gulp": "^5.0.1",
         "gulp-postcss": "^10.0.0",
-        "gulp-sass": "^5.1.0",
+        "gulp-sass": "^6.0.1",
         "gulp-sass-glob": "^1.1.0",
-        "np": "^10.0.7",
-        "sass": "^1.77.8"
+        "np": "^12.1.1",
+        "postcss": "^8.5.34",
+        "sass": "^1.108.2"
     }
 }

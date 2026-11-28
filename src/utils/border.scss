@@ -35,9 +35,9 @@
         border-radius: 50%;
         @for $i from 0 through 5 {
             &-#{$i} {
-                border-radius: #{#{$i}#{'rem'}};
+                border-radius: $i * 1rem;
                 &_5 {
-                    border-radius: #{#{$i}#{'.5rem'}};
+                    border-radius: ($i + 0.5) * 1rem;
                 }
             }
         }

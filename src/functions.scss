@@ -67,10 +67,10 @@
 /// @param {String} $property  Css property name
 /// @return {String} $value value to set
 @mixin andForce($property, $value) {
-    #{$property}: #{$value};
+    #{$property}: $value;
     &-f,
     &--force {
-        #{$property}: #{$value} !important;
+        #{$property}: $value !important;
     }
 }
 
@@ -88,11 +88,11 @@
 @mixin addRemScale($property) {
     @for $i from 0 through 15 {
         &-#{$i} {
-            @include andForce(#{$property}, #{#{$i}#{'rem'}});
+            @include andForce(#{$property}, $i * 1rem);
 
             @for $o from 0 through 9 {
                 &_#{$o} {
-                    @include andForce(#{$property}, #{#{$i}#{'.'}#{$o}#{'rem'}});
+                    @include andForce(#{$property}, ($i + $o * 0.1) * 1rem);
                 }
             }
         }

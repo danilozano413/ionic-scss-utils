@@ -1,10 +1,10 @@
 .w {
     @for $i from 0 through 10 {
         &-#{$i}0 {
-            width: #{$i}#{0%};
+            width: $i * 10%;
         }
         &-#{$i}5 {
-            width: #{$i}#{5%};
+            width: ($i * 10% + 5%);
         }
     }
     @each $keySize, $valueSize in $screen-breakpoints {
@@ -14,10 +14,10 @@
 
                 @for $i from 0 through 10 {
                     &-#{$i}0 {
-                        width: #{$i}#{0%};
+                        width: $i * 10%;
                     }
                     &-#{$i}5 {
-                        width: #{$i}#{5%};
+                        width: ($i * 10% + 5%);
                     }
                 }
             }
@@ -28,10 +28,10 @@
     &r {
         @for $i from 1 through 10 {
             &-#{$i} {
-                width: #{#{$i}#{'rem'}};
+                width: $i * 1rem;
                 @for $z from 1 through 9 {
                     &_#{$z} {
-                        width: #{#{$i}#{'.'}#{$z}#{'rem'}};
+                        width: ($i + $z * 0.1) * 1rem;
                     }
                 }
             }
@@ -69,15 +69,15 @@
     }
     @for $i from 0 through 10 {
         &-#{$i}0 {
-            height: #{$i}#{0%};
+            height: $i * 10%;
             &-f {
-                height: #{$i}#{0%} !important;
+                height: $i * 10% !important;
             }
         }
         &-#{$i}5 {
-            height: #{$i}#{5%};
+            height: ($i * 10% + 5%);
             &-f {
-                height: #{$i}#{5%} !important;
+                height: ($i * 10% + 5%) !important;
             }
         }
     }
@@ -88,10 +88,10 @@
 
                 @for $i from 0 through 10 {
                     &-#{$i}0 {
-                        height: #{$i}#{0%};
+                        height: $i * 10%;
                     }
                     &-#{$i}5 {
-                        height: #{$i}#{5%};
+                        height: ($i * 10% + 5%);
                     }
                 }
             }
@@ -102,10 +102,10 @@
     &r {
         @for $i from 1 through 10 {
             &-#{$i} {
-                height: #{#{$i}#{'rem'}};
+                height: $i * 1rem;
                 @for $z from 1 through 9 {
                     &_#{$z} {
-                        height: #{#{$i}#{'.'}#{$z}#{'rem'}};
+                        height: ($i + $z * 0.1) * 1rem;
                     }
                 }
             }
@@ -142,7 +142,7 @@
             line-height: #{$i};
             @for $z from 1 through 9 {
                 &_#{$z} {
-                    line-height: #{#{$i}#{'.'}#{$z}};
+                    line-height: ($i + $z * 0.1);
                 }
             }
         }
@@ -201,12 +201,12 @@
     &-w {
         @for $i from 0 through 10 {
             &-#{$i}0 {
-                min-width: #{$i}#{0%};
-                --min-width: #{$i}#{0%};
+                min-width: $i * 10%;
+                --min-width: #{$i * 10%};
             }
             &-#{$i}5 {
-                min-width: #{$i}#{5%};
-                --min-width: #{$i}#{5%};
+                min-width: ($i * 10% + 5%);
+                --min-width: #{$i * 10% + 5%};
             }
         }
         @each $keySize, $valueSize in $screen-breakpoints {
@@ -216,10 +216,10 @@
 
                     @for $i from 0 through 10 {
                         &-#{$i}0 {
-                            min-width: #{$i}#{0%};
+                            min-width: $i * 10%;
                         }
                         &-#{$i}5 {
-                            min-width: #{$i}#{5%};
+                            min-width: ($i * 10% + 5%);
                         }
                     }
                 }
@@ -230,10 +230,10 @@
     &-h {
         @for $i from 0 through 10 {
             &-#{$i}0 {
-                min-height: #{$i}#{0%};
+                min-height: $i * 10%;
             }
             &-#{$i}5 {
-                min-height: #{$i}#{5%};
+                min-height: ($i * 10% + 5%);
             }
         }
     }
@@ -243,17 +243,17 @@
     &-w {
         @for $i from 0 through 10 {
             &-#{$i}0 {
-                max-width: #{$i}#{0%};
+                max-width: $i * 10%;
                 &-f,
                 &--force {
-                    max-width: #{$i}#{0%} !important;
+                    max-width: $i * 10% !important;
                 }
             }
             &-#{$i}5 {
-                max-width: #{$i}#{5%};
+                max-width: ($i * 10% + 5%);
                 &-f,
                 &--force {
-                    max-width: #{$i}#{5%} !important;
+                    max-width: ($i * 10% + 5%) !important;
                 }
             }
         }
@@ -264,10 +264,10 @@
 
                     @for $i from 0 through 10 {
                         &-#{$i}0 {
-                            max-width: #{$i}#{0%};
+                            max-width: $i * 10%;
                         }
                         &-#{$i}5 {
-                            max-width: #{$i}#{5%};
+                            max-width: ($i * 10% + 5%);
                         }
                     }
                 }
@@ -284,10 +284,10 @@
     &-h {
         @for $i from 0 through 10 {
             &-#{$i}0 {
-                max-height: #{$i}#{0%};
+                max-height: $i * 10%;
             }
             &-#{$i}5 {
-                max-height: #{$i}#{5%};
+                max-height: ($i * 10% + 5%);
             }
         }
     }
@@ -296,15 +296,15 @@
 .fz {
     @for $i from 0 through 15 {
         &-#{$i} {
-            font-size: #{#{$i}#{'rem'}};
+            font-size: $i * 1rem;
             &-f {
-                font-size: #{#{$i}#{'rem'}} !important;
+                font-size: $i * 1rem !important;
             }
             @for $o from 0 through 9 {
                 &_#{$o} {
-                    font-size: #{#{$i}#{'.'}#{$o}#{'rem'}};
+                    font-size: ($i + $o * 0.1) * 1rem;
                     &-f {
-                        font-size: #{#{$i}#{'.'}#{$o}#{'rem'}} !important;
+                        font-size: ($i + $o * 0.1) * 1rem !important;
                     }
                 }
             }

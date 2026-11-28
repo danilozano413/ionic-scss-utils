@@ -14,16 +14,20 @@ const scss = () =>
     gulp
         .src(paths.src)
         .pipe(sassGlob())
-        .pipe(sass({ includePaths: ['node_modules'] }))
-        .pipe(sass().on('error', sass.logError))
-        .pipe(sass({ outputStyle: 'compressed', includePaths: ['node_modules'] }))
+        .pipe(
+            sass({
+                style: 'compressed',
+                loadPaths: ['node_modules'],
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions']
+            }).on('error', sass.logError)
+        )
         .pipe(postcss([autoprefixer()]))
         .pipe(gulp.dest(paths.dest));
 
 exports.scss = scss;
 exports.default = scss;
 
-const watch = () => gulp.watch(paths.src, ['scss']);
+const watch = () => gulp.watch(['./index.scss', './src/**/*.scss'], scss);
 
 exports.watch = watch;
 

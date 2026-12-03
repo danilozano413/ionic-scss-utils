@@ -4,7 +4,7 @@
     "description": "Some utils for your ionic project on scss ",
     "main": "index.scss",
     "engines": {
-        "node": "^20"
+        "node": "^22"
     },
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
@@ -27,7 +27,7 @@
     },
     "homepage": "https://github.com/danilozano413/ionic-scss-utils#readme",
     "dependencies": {
-        "scss-colors-variables": "^3.0.0"
+        "scss-colors-variables": "^4.0.1"
     },
     "devDependencies": {
         "autoprefixer": "^10.4.19",

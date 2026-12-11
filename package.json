@@ -21,7 +21,7 @@
         "utils"
     ],
     "author": "Dani Lozano",
-    "license": "ISC",
+    "license": "GPL-3.0",
     "bugs": {
         "url": "https://github.com/danilozano413/ionic-scss-utils/issues"
     },

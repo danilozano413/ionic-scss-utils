@@ -38,26 +38,28 @@
         }
     }
 
-    // view port height
+    // view port width
     &v,
-    &vh {
+    &vw {
         @for $i from 1 through 10 {
             &-#{$i}0 {
-                height: #{#{$i}0#{'vw'}};
+                width: #{#{$i}0#{'vw'}};
             }
+            &-#{$i}5,
             &_#{$i}5 {
-                height: #{#{$i}5#{'vw'}};
+                width: #{#{$i}5#{'vw'}};
             }
         }
     }
-    // view post width
+    // view port height
     &vh {
         @for $i from 1 through 10 {
             &-#{$i}0 {
-                height: #{#{$i}0#{'vh'}};
+                width: #{#{$i}0#{'vh'}};
             }
+            &-#{$i}5,
             &_#{$i}5 {
-                height: #{#{$i}5#{'vh'}};
+                width: #{#{$i}5#{'vh'}};
             }
         }
     }
@@ -118,17 +120,19 @@
             &-#{$i}0 {
                 height: #{#{$i}0#{'vh'}};
             }
+            &-#{$i}5,
             &_#{$i}5 {
                 height: #{#{$i}5#{'vh'}};
             }
         }
     }
-    // view post width
+    // view port width
     &vw {
         @for $i from 1 through 10 {
             &-#{$i}0 {
                 height: #{#{$i}0#{'vw'}};
             }
+            &-#{$i}5,
             &_#{$i}5 {
                 height: #{#{$i}5#{'vw'}};
             }
@@ -274,10 +278,10 @@
             }
         }
         &-break {
-            @extend .mx-auto;
-            @extend .max-w-md;
-            @extend .max-w-sm;
-            @extend .max-w-lg;
+            @extend .mx-auto !optional;
+            @extend .max-w-md !optional;
+            @extend .max-w-sm !optional;
+            @extend .max-w-lg !optional;
         }
     }
 

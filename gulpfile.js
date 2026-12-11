@@ -7,8 +7,15 @@ const sassGlob = require('gulp-sass-glob');
 
 const paths = {
     src: './index.scss',
+    watch: ['./index.scss', './colors.scss', './src/**/*.scss'],
     dest: './css'
 };
+
+// log sass errors and make the process fail, without breaking the watcher
+function onSassError(error) {
+    process.exitCode = 1;
+    sass.logError.call(this, error);
+}
 
 const scss = () =>
     gulp
@@ -19,7 +26,7 @@ const scss = () =>
                 style: 'compressed',
                 loadPaths: ['node_modules'],
                 silenceDeprecations: ['import', 'global-builtin', 'color-functions']
-            }).on('error', sass.logError)
+            }).on('error', onSassError)
         )
         .pipe(postcss([autoprefixer()]))
         .pipe(gulp.dest(paths.dest));
@@ -27,7 +34,7 @@ const scss = () =>
 exports.scss = scss;
 exports.default = scss;
 
-const watch = () => gulp.watch(['./index.scss', './src/**/*.scss'], scss);
+const watch = () => gulp.watch(paths.watch, scss);
 
 exports.watch = watch;
 

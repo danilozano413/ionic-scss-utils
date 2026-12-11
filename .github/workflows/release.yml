@@ -1,32 +1,32 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - 'v*'
+    push:
+        tags:
+            - 'v*'
 
 permissions:
-  contents: write # create the GitHub release
-  id-token: write # npm trusted publishing (OIDC)
+    contents: write # create the GitHub release
+    id-token: write # npm trusted publishing (OIDC)
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-          package-manager-cache: false
-      - name: Check that the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm ci
-      - name: Run the release checks
-        run: npm run preversion
-      - name: Publish to npm
-        run: npm publish
-      - name: Create the GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: '24'
+                  registry-url: 'https://registry.npmjs.org'
+                  package-manager-cache: false
+            - name: Check that the tag matches package.json
+              run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+            - run: npm ci
+            - name: Run the release checks
+              run: npm run preversion
+            - name: Publish to npm
+              run: npm publish
+            - name: Create the GitHub release
+              run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+              env:
+                  GH_TOKEN: ${{ github.token }}

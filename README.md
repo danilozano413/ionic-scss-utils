@@ -413,7 +413,7 @@ npm run watch
 npm version minor
 ```
 
-`npm version <patch|minor|major>` releases a new version: `preversion` rebuilds the CSS, npm creates the version commit and tag, and `postversion` pushes them and publishes to npm.
+`npm version <patch|minor|major>` releases a new version: `preversion` rebuilds the CSS, npm creates the version commit and tag, and `postversion` pushes them. The pushed tag starts the `Release` workflow, which publishes to npm and creates the GitHub release.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by `commitlint` in a husky `commit-msg` hook.
 

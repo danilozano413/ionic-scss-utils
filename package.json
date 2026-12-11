@@ -36,7 +36,7 @@
     "version": "git add -A css",
 
     
-    "postversion": "git push --follow-tags --no-verify && npm publish"
+    "postversion": "git push --follow-tags --no-verify"
 
     },
 

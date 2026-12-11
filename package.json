@@ -1,6 +1,6 @@
 {
     "name": "ionic-scss-utils",
-    "version": "7.0.0",
+    "version": "8.0.0",
     "description": "Some utils for your ionic project on scss ",
     "main": "index.scss",
     "engines": {
@@ -21,7 +21,7 @@
         "utils"
     ],
     "author": "Dani Lozano",
-    "license": "ISC",
+    "license": "GPL-3.0",
     "bugs": {
         "url": "https://github.com/danilozano413/ionic-scss-utils/issues"
     },
@@ -36,6 +36,6 @@
         "gulp-sass": "^5.1.0",
         "gulp-sass-glob": "^1.1.0",
         "np": "^10.0.7",
-        "sass": "^1.77.8"
+        "sass": "^1.109.0"
     }
 }

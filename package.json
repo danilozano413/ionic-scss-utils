@@ -1,42 +1,119 @@
 {
+
     "name": "ionic-scss-utils",
+
     "version": "7.1.0",
+
     "description": "Some utils for your ionic project on scss ",
+
     "main": "index.scss",
+
     "engines": {
-        "node": ">=22"
+
+    
+    "node": ">=22"
+
     },
+
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "build": "gulp scss",
-        "watch": "gulp watch ",
-        "release": "np --no-tests"
+
+    
+    "test": "echo \"Error: no test specified\" && exit 1",
+
+    
+    "build": "gulp scss",
+
+    
+    "watch": "gulp watch ",
+
+    
+    "prepare": "husky",
+
+    
+    "preversion": "npm run build",
+
+    
+    "version": "git add -A css",
+
+    
+    "postversion": "git push --follow-tags --no-verify && npm publish"
+
     },
+
     "repository": {
-        "type": "git",
-        "url": "git+https://github.com/danilozano413/ionic-scss-utils.git"
+
+    
+    "type": "git",
+
+    
+    "url": "git+https://github.com/danilozano413/ionic-scss-utils.git"
+
     },
+
     "keywords": [
-        "scss",
-        "utils"
+
+    
+    "scss",
+
+    
+    "utils"
+
     ],
+
     "author": "Dani Lozano",
+
     "license": "GPL-3.0",
+
     "bugs": {
-        "url": "https://github.com/danilozano413/ionic-scss-utils/issues"
+
+    
+    "url": "https://github.com/danilozano413/ionic-scss-utils/issues"
+
     },
+
     "homepage": "https://github.com/danilozano413/ionic-scss-utils#readme",
+
     "dependencies": {
-        "scss-colors-variables": "^4.1.0"
+
+    
+    "scss-colors-variables": "^4.1.0"
+
     },
+
     "devDependencies": {
-        "autoprefixer": "^10.7.1",
-        "gulp": "^5.0.1",
-        "gulp-postcss": "^10.0.0",
-        "gulp-sass": "^6.0.1",
-        "gulp-sass-glob": "^1.1.0",
-        "np": "^12.1.1",
-        "postcss": "^8.5.34",
-        "sass": "^1.109.0"
+
+    
+    "@commitlint/cli": "^21.3.0",
+
+    
+    "@commitlint/config-angular": "^21.3.0",
+
+    
+    "@commitlint/config-conventional": "^21.3.0",
+
+    
+    "autoprefixer": "^10.7.1",
+
+    
+    "gulp": "^5.0.1",
+
+    
+    "gulp-postcss": "^10.0.0",
+
+    
+    "gulp-sass": "^6.0.1",
+
+    
+    "gulp-sass-glob": "^1.1.0",
+
+    
+    "husky": "^9.1.7",
+
+    
+    "postcss": "^8.5.34",
+
+    
+    "sass": "^1.109.0"
+
     }
 }

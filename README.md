@@ -410,10 +410,12 @@ npm run watch
 `npm run watch` rebuilds on every change of the SCSS files.
 
 ```bash
-npm run release
+npm version minor
 ```
 
-`npm run release` publishes a new version with [np](https://github.com/sindresorhus/np).
+`npm version <patch|minor|major>` releases a new version: `preversion` rebuilds the CSS, npm creates the version commit and tag, and `postversion` pushes them and publishes to npm.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by `commitlint` in a husky `commit-msg` hook.
 
 ## License
 

@@ -1,6 +1,6 @@
 {
     "name": "ionic-scss-utils",
-    "version": "8.0.0",
+    "version": "7.0.0",
     "description": "Some utils for your ionic project on scss ",
     "main": "index.scss",
     "engines": {
@@ -27,7 +27,7 @@
     },
     "homepage": "https://github.com/danilozano413/ionic-scss-utils#readme",
     "dependencies": {
-        "scss-colors-variables": "^4.0.1"
+        "scss-colors-variables": "^4.1.0"
     },
     "devDependencies": {
         "autoprefixer": "^10.7.1",

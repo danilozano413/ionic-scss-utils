@@ -94,15 +94,15 @@ Keep the default keys: other colors use `light`, `dark` and `primary` as their c
 
 These are the variations generated for each color and their default amounts (`$colors_config_light`):
 
-| Variation | Effect                | Default |
-| --------- | --------------------- | ------- |
-| `tint`    | Mix with white        | `15%`   |
-| `shade`   | Mix with black        | `15%`   |
-| `light`   | Increase lightness    | `30%`   |
-| `dark`    | Decrease lightness    | `30%`   |
-| `opacity` | Reduce alpha          | `0.2`   |
-| `trans`   | Reduce alpha          | `0.5`   |
-| `lucid`   | Reduce alpha          | `0.8`   |
+| Variation | Effect             | Default |
+| --------- | ------------------ | ------- |
+| `tint`    | Mix with white     | `15%`   |
+| `shade`   | Mix with black     | `15%`   |
+| `light`   | Increase lightness | `30%`   |
+| `dark`    | Decrease lightness | `30%`   |
+| `opacity` | Reduce alpha       | `0.2`   |
+| `trans`   | Reduce alpha       | `0.5`   |
+| `lucid`   | Reduce alpha       | `0.8`   |
 
 ### Dark and high-contrast schemes
 
@@ -173,16 +173,16 @@ This generates the [CSS variables](#css-variables) and the [`.ion-color-*`](#ion
 
 For each color (`primary`, `secondary`, ... and your own) these variables are available:
 
-| Variable                                 | Description                                         |
-| ---------------------------------------- | --------------------------------------------------- |
-| `--ion-color-{color}`                    | Base color                                          |
-| `--ion-color-{color}-rgb`                | Base color as `r, g, b`                             |
-| `--ion-color-{color}-contrast`           | Contrast color (and `-contrast-rgb`)                |
-| `--ion-color-{color}-{variation}`        | Variation (`tint`, `shade`, `light`, `dark`, ...)   |
-| `--ion-color-{color}-{variation}-rgb`    | Variation as `r, g, b`                              |
-| `--ion-color-{color}-{variation}-contrast` | Contrast of the variation (and `-contrast-rgb`)   |
-| `--color-{color}...`                     | The same set, without the `ion-` prefix             |
-| `--color-{color}-step-{0..1000}`         | 21 steps (every 50) between the color and its contrast |
+| Variable                                   | Description                                            |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `--ion-color-{color}`                      | Base color                                             |
+| `--ion-color-{color}-rgb`                  | Base color as `r, g, b`                                |
+| `--ion-color-{color}-contrast`             | Contrast color (and `-contrast-rgb`)                   |
+| `--ion-color-{color}-{variation}`          | Variation (`tint`, `shade`, `light`, `dark`, ...)      |
+| `--ion-color-{color}-{variation}-rgb`      | Variation as `r, g, b`                                 |
+| `--ion-color-{color}-{variation}-contrast` | Contrast of the variation (and `-contrast-rgb`)        |
+| `--color-{color}...`                       | The same set, without the `ion-` prefix                |
+| `--color-{color}-step-{0..1000}`           | 21 steps (every 50) between the color and its contrast |
 
 Every `--ion-color-*` variable reads its `--color-*` counterpart, so you can change a color at runtime by setting the latter:
 
@@ -226,15 +226,15 @@ They set both `background-color` and the `--background` variable used by Ionic c
 
 ### Borders
 
-| Class                                              | Description                                   |
-| -------------------------------------------------- | --------------------------------------------- |
-| `.border-all`                                      | Border on every side                          |
-| `.border-t`, `.border-r`, `.border-b`, `.border-l` | Border on one side (also `.border-top`, ...)  |
-| `.border--vertical`, `.border--horizontal`         | Top and bottom / left and right borders       |
-| `.border-{color}`, `.border-{color}-{variation}`   | Border color                                  |
-| `.border--round`                                   | `border-radius: 50%`                          |
+| Class                                              | Description                                      |
+| -------------------------------------------------- | ------------------------------------------------ |
+| `.border-all`                                      | Border on every side                             |
+| `.border-t`, `.border-r`, `.border-b`, `.border-l` | Border on one side (also `.border-top`, ...)     |
+| `.border--vertical`, `.border--horizontal`         | Top and bottom / left and right borders          |
+| `.border-{color}`, `.border-{color}-{variation}`   | Border color                                     |
+| `.border--round`                                   | `border-radius: 50%`                             |
 | `.border--round-{0..5}`                            | Radius in rem, with halves: `.border--round-1_5` |
-| `.border--none`                                    | Removes the border                            |
+| `.border--none`                                    | Removes the border                               |
 
 Borders can be adjusted with the `--border-px` (width, `0.05rem` by default), `--border-style` (`solid`) and `--border-color` variables. The default color is the Ionic border color.
 
@@ -244,41 +244,40 @@ Borders can be adjusted with the `--border-px` (width, `0.05rem` by default), `-
 
 ### Buttons
 
-| Class                                      | Description                                  |
-| ------------------------------------------ | -------------------------------------------- |
-| `.btn`                                     | Base class                                   |
+| Class                                      | Description                                   |
+| ------------------------------------------ | --------------------------------------------- |
+| `.btn`                                     | Base class                                    |
 | `.btn-{color}`, `.btn-{color}-{variation}` | Solid button; inverts on `:hover` / `.active` |
-| `.btn-outline`                             | Outlined button, combined with a color       |
-| `.btn-transparent`                         | Transparent background, combined or alone    |
-| `.btn--round`                              | Rounded corners (`1rem`)                     |
+| `.btn-outline`                             | Outlined button, combined with a color        |
+| `.btn-transparent`                         | Transparent background, combined or alone     |
+| `.btn--round`                              | Rounded corners (`1rem`)                      |
 
 ```html
-<a class="btn btn-primary btn-outline btn--round">Link</a>
-<ion-button class="btn btn-transparent">Button</ion-button>
+<a class="btn btn-primary btn-outline btn--round">Link</a> <ion-button class="btn btn-transparent">Button</ion-button>
 ```
 
 ### Margins & paddings
 
 Use the prefix `m` for margins and `p` for paddings. Values are in `rem`; there is also a scale in `px`.
 
-| Class                            | Description                                              | Example                               |
-| -------------------------------- | -------------------------------------------------------- | ------------------------------------- |
-| `.m-{0..15}`                     | All sides, in rem                                        | `.m-1` → `margin: 1rem`               |
-| `.m-{0..15}_{0..9}`              | With one decimal                                         | `.p-1_5` → `padding: 1.5rem`          |
-| `.mx-*`, `.my-*`                 | Horizontal / vertical axis                               | `.px-2` → left and right `2rem`       |
-| `.mt-*`, `.mr-*`, `.mb-*`, `.ml-*` | One side                                               | `.mt-0_5` → `margin-top: 0.5rem`      |
-| `.m-x{0..12}`                    | Powers of two in px: 1, 2, 4, 8, 16, 32 ... 4096         | `.p-x4` → `padding: 16px`             |
-| `.mx-x*`, `.mt-x*` ...           | The px scale on an axis or side                          | `.mb-x3` → `margin-bottom: 8px`       |
-| `.mx-auto`, `.my-auto`, `.mt-auto` ... | `auto` margins (margins only)                      | `.mx-auto` → centers a block          |
+| Class                                  | Description                                      | Example                          |
+| -------------------------------------- | ------------------------------------------------ | -------------------------------- |
+| `.m-{0..15}`                           | All sides, in rem                                | `.m-1` → `margin: 1rem`          |
+| `.m-{0..15}_{0..9}`                    | With one decimal                                 | `.p-1_5` → `padding: 1.5rem`     |
+| `.mx-*`, `.my-*`                       | Horizontal / vertical axis                       | `.px-2` → left and right `2rem`  |
+| `.mt-*`, `.mr-*`, `.mb-*`, `.ml-*`     | One side                                         | `.mt-0_5` → `margin-top: 0.5rem` |
+| `.m-x{0..12}`                          | Powers of two in px: 1, 2, 4, 8, 16, 32 ... 4096 | `.p-x4` → `padding: 16px`        |
+| `.mx-x*`, `.mt-x*` ...                 | The px scale on an axis or side                  | `.mb-x3` → `margin-bottom: 8px`  |
+| `.mx-auto`, `.my-auto`, `.mt-auto` ... | `auto` margins (margins only)                    | `.mx-auto` → centers a block     |
 
 **Responsive variants** apply from the breakpoint upwards (`min-width`). The breakpoint goes right after the prefix:
 
-| Class                  | Example                                                  |
-| ---------------------- | -------------------------------------------------------- |
-| `.m-{bp}-*`            | `.m-md-1` → `margin: 1rem` from 768px                    |
+| Class                      | Example                                               |
+| -------------------------- | ----------------------------------------------------- |
+| `.m-{bp}-*`                | `.m-md-1` → `margin: 1rem` from 768px                 |
 | `.m-{bp}x-*`, `.m-{bp}y-*` | `.p-lgx-2` → left and right padding `2rem` from 992px |
-| `.m-{bp}t-*` ...       | `.m-smt-1` → `margin-top: 1rem` from 576px               |
-| `.m-{bp}-x*`           | `.p-md-x4` → `padding: 16px` from 768px                  |
+| `.m-{bp}t-*` ...           | `.m-smt-1` → `margin-top: 1rem` from 576px            |
+| `.m-{bp}-x*`               | `.p-md-x4` → `padding: 16px` from 768px               |
 
 ```html
 <div class="p-1 p-md-2 mx-auto">...</div>
@@ -286,40 +285,40 @@ Use the prefix `m` for margins and `p` for paddings. Values are in `rem`; there 
 
 ### Sizes
 
-| Class                                   | Description                                                     |
-| --------------------------------------- | --------------------------------------------------------------- |
-| `.w-{n}`, `.h-{n}`                      | Width / height in %, in steps of 5: `.w-50`, `.h-100`           |
-| `.min-w-{n}`, `.max-w-{n}`, `.min-h-{n}`, `.max-h-{n}` | Minimum / maximum in %, in steps of 5            |
-| `.w-{bp}`, `.h-{bp}`, `.min-w-{bp}`, `.max-w-{bp}` | Size of the breakpoint, from that breakpoint: `.max-w-md` → `768px` |
-| `.w-{bp}-{n}`, `.h-{bp}-{n}`, `.min-w-{bp}-{n}`, `.max-w-{bp}-{n}` | Percentage from the breakpoint: `.w-md-50` |
-| `.wr-{1..10}`, `.hr-{1..10}`            | Width / height in rem, with one decimal: `.wr-2_5` → `2.5rem`   |
-| `.wv-{n}`, `.hv-{n}`                    | Width in `vw` / height in `vh`, in steps of 5 from 10: `.wv-50` → `50vw`, `.hv-100` → `100vh` |
-| `.wvh-{n}`, `.hvw-{n}`                  | Width in `vh` / height in `vw`: `.wvh-50` → `width: 50vh`       |
-| `.h-auto`                               | `height: auto`                                                  |
-| `.max-w-break`                          | Centered container whose max width follows the breakpoints      |
+| Class                                                              | Description                                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `.w-{n}`, `.h-{n}`                                                 | Width / height in %, in steps of 5: `.w-50`, `.h-100`                                         |
+| `.min-w-{n}`, `.max-w-{n}`, `.min-h-{n}`, `.max-h-{n}`             | Minimum / maximum in %, in steps of 5                                                         |
+| `.w-{bp}`, `.h-{bp}`, `.min-w-{bp}`, `.max-w-{bp}`                 | Size of the breakpoint, from that breakpoint: `.max-w-md` → `768px`                           |
+| `.w-{bp}-{n}`, `.h-{bp}-{n}`, `.min-w-{bp}-{n}`, `.max-w-{bp}-{n}` | Percentage from the breakpoint: `.w-md-50`                                                    |
+| `.wr-{1..10}`, `.hr-{1..10}`                                       | Width / height in rem, with one decimal: `.wr-2_5` → `2.5rem`                                 |
+| `.wv-{n}`, `.hv-{n}`                                               | Width in `vw` / height in `vh`, in steps of 5 from 10: `.wv-50` → `50vw`, `.hv-100` → `100vh` |
+| `.wvh-{n}`, `.hvw-{n}`                                             | Width in `vh` / height in `vw`: `.wvh-50` → `width: 50vh`                                     |
+| `.h-auto`                                                          | `height: auto`                                                                                |
+| `.max-w-break`                                                     | Centered container whose max width follows the breakpoints                                    |
 
 ### Font size & line height
 
-| Class                 | Description                                   | Example                          |
-| --------------------- | --------------------------------------------- | -------------------------------- |
-| `.fz-{0..15}`         | Font size in rem                              | `.fz-2` → `2rem`                 |
-| `.fz-{0..15}_{0..9}`  | With one decimal                              | `.fz-1_2` → `1.2rem`             |
-| `.fz-p-{0..50}`       | Font size in px (decimals with `_`)           | `.fz-p-14` → `14px`              |
-| `.fz-small`, `.fz-standard`, `.fz-large` | Named sizes, see below      | `.fz-small` → `0.875rem`         |
-| `.lh-{1..10}`         | Unitless line height, with one decimal        | `.lh-1_5` → `line-height: 1.5`   |
+| Class                                    | Description                            | Example                        |
+| ---------------------------------------- | -------------------------------------- | ------------------------------ |
+| `.fz-{0..15}`                            | Font size in rem                       | `.fz-2` → `2rem`               |
+| `.fz-{0..15}_{0..9}`                     | With one decimal                       | `.fz-1_2` → `1.2rem`           |
+| `.fz-p-{0..50}`                          | Font size in px (decimals with `_`)    | `.fz-p-14` → `14px`            |
+| `.fz-small`, `.fz-standard`, `.fz-large` | Named sizes, see below                 | `.fz-small` → `0.875rem`       |
+| `.lh-{1..10}`                            | Unitless line height, with one decimal | `.lh-1_5` → `line-height: 1.5` |
 
 The named sizes read the `--font-size-small`, `--font-size-standard` and `--font-size-large` variables, with `0.875rem`, `1rem` and `1.25rem` as defaults.
 
 ### Text
 
-| Class                                          | Description                                |
-| ---------------------------------------------- | ------------------------------------------ |
-| `.text-{color}`, `.text-{color}-{variation}`   | Text color                                 |
-| `.text-left`, `.text-center`, `.text-right`    | Alignment (also `.text-l`, `.text-c`, `.text-r`) |
-| `.text-bold`, `.text-normal`                   | Font weight (also `.text-b`, `.text-n`)    |
-| `.text-italic`                                 | Italic (also `.text-i`)                    |
-| `.text-upper`, `.text-lower`, `.text-notr`     | `text-transform`: uppercase, lowercase, none |
-| `.text-ellipsis`                               | Single line, truncated with an ellipsis    |
+| Class                                        | Description                                      |
+| -------------------------------------------- | ------------------------------------------------ |
+| `.text-{color}`, `.text-{color}-{variation}` | Text color                                       |
+| `.text-left`, `.text-center`, `.text-right`  | Alignment (also `.text-l`, `.text-c`, `.text-r`) |
+| `.text-bold`, `.text-normal`                 | Font weight (also `.text-b`, `.text-n`)          |
+| `.text-italic`                               | Italic (also `.text-i`)                          |
+| `.text-upper`, `.text-lower`, `.text-notr`   | `text-transform`: uppercase, lowercase, none     |
+| `.text-ellipsis`                             | Single line, truncated with an ellipsis          |
 
 ```html
 <p class="text-primary text-center text-bold">...</p>
@@ -327,15 +326,15 @@ The named sizes read the `--font-size-small`, `--font-size-standard` and `--font
 
 ### Display
 
-| Class                      | Description                                  |
-| -------------------------- | -------------------------------------------- |
-| `.d-block`, `.d-b`         | `display: block`                             |
-| `.d-none`, `.d-n`          | `display: none`                              |
-| `.d-inline-block`, `.d-ib` | `display: inline-block`                      |
-| `.d-flex`, `.d-f`          | `display: flex`                              |
-| `.d-{bp}-{display}`        | From the breakpoint upwards (same as `-up`)  |
-| `.d-{bp}-{display}-up`     | From the breakpoint upwards (`min-width`)    |
-| `.d-{bp}-{display}-down`   | Up to the breakpoint (`max-width`)           |
+| Class                      | Description                                 |
+| -------------------------- | ------------------------------------------- |
+| `.d-block`, `.d-b`         | `display: block`                            |
+| `.d-none`, `.d-n`          | `display: none`                             |
+| `.d-inline-block`, `.d-ib` | `display: inline-block`                     |
+| `.d-flex`, `.d-f`          | `display: flex`                             |
+| `.d-{bp}-{display}`        | From the breakpoint upwards (same as `-up`) |
+| `.d-{bp}-{display}-up`     | From the breakpoint upwards (`min-width`)   |
+| `.d-{bp}-{display}-down`   | Up to the breakpoint (`max-width`)          |
 
 ```html
 <!-- Hidden on small screens, visible from 768px -->
@@ -344,11 +343,11 @@ The named sizes read the `--font-size-small`, `--font-size-standard` and `--font
 
 ### Helpers
 
-| Class                                             | Description                         |
-| ------------------------------------------------- | ----------------------------------- |
-| `.align-top`, `.align-middle`, `.align-bottom`    | `vertical-align` (also `.align-t`, `.align-m`, `.align-b`) |
-| `.rotate-45`, `.rotate-90`, `.rotate-135`, `.rotate-180`, `.rotate-360` | Rotates the element |
-| `.spin`                                           | Infinite rotation animation (2s)    |
+| Class                                                                   | Description                                                |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `.align-top`, `.align-middle`, `.align-bottom`                          | `vertical-align` (also `.align-t`, `.align-m`, `.align-b`) |
+| `.rotate-45`, `.rotate-90`, `.rotate-135`, `.rotate-180`, `.rotate-360` | Rotates the element                                        |
+| `.spin`                                                                 | Infinite rotation animation (2s)                           |
 
 ## Mixins and functions
 
@@ -410,10 +409,12 @@ npm run watch
 `npm run watch` rebuilds on every change of the SCSS files.
 
 ```bash
-npm run release
+npm version minor
 ```
 
-`npm run release` publishes a new version with [np](https://github.com/sindresorhus/np).
+`npm version <patch|minor|major>` releases a new version: `preversion` lints and rebuilds the CSS, `version` regenerates `CHANGELOG.md`, npm creates the version commit and tag, and `postversion` pushes them. The pushed tag starts the `Release` workflow, which publishes to npm and creates the GitHub release.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by `commitlint` in a husky `commit-msg` hook.
 
 ## License
 

@@ -21,7 +21,13 @@ const scss = () =>
     gulp
         .src(paths.src)
         .pipe(sassGlob())
-        .pipe(sass({ outputStyle: 'compressed', includePaths: ['node_modules'] }).on('error', onSassError))
+        .pipe(
+            sass({
+                style: 'compressed',
+                loadPaths: ['node_modules'],
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions']
+            }).on('error', onSassError)
+        )
         .pipe(postcss([autoprefixer()]))
         .pipe(gulp.dest(paths.dest));
 
